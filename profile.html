@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tafadzwa Webster Muzorava · Actuarial Science &amp; Quantitative Research</title>
+  <meta name="description" content="Academic and quantitative research portfolio of Tafadzwa Webster Muzorava (MTW7503) — First Class Honours Actuarial Science graduate, Explainable AI &amp; Quantitative Researcher, and Data Analyst in Harare, Zimbabwe." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (headings/UI), Inter (body), JetBrains Mono (metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            canvas: {
+              DEFAULT: '#F7F9FC',
+              dark: '#09111F',
+            },
+            studio: {
+              DEFAULT: '#EAECEF',
+              dark: '#14233C',
+            },
+            surface: {
+              DEFAULT: '#FFFFFF',
+              dark: '#12213A',
+            },
+            secondary: {
+              DEFAULT: '#F1F4F9',
+              dark: '#0F1B30',
+            },
+            edge: {
+              DEFAULT: '#DCE2EC',
+              dark: '#1F3252',
+            },
+            ink: {
+              DEFAULT: '#111B2E',
+              dark: '#EDF2FA',
+            },
+            muted: {
+              DEFAULT: '#4B5870',
+              dark: '#9FB0CC',
+            },
+            royal: {
+              DEFAULT: '#1A64D4',
+              dark: '#6BAEF7',
+            },
+            cobalt: {
+              DEFAULT: '#0E4197',
+              deep: '#0A2E70',
+            },
+            skyaccent: {
+              DEFAULT: '#59A6F5',
+            },
+            chip: {
+              bg: '#E9F1FD',
+              text: '#0E4197',
+              'bg-dark': 'rgba(89, 166, 245, 0.14)',
+              'text-dark': '#8CC2FB',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('mtw-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* LinkedIn banner inspired diagonal blue gradient */
+    .hero-gradient-panel {
+      background:
+        radial-gradient(ellipse 85% 75% at 8% 6%, rgba(89, 166, 245, 0.92) 0%, rgba(89, 166, 245, 0) 60%),
+        linear-gradient(135deg, #2573E0 0%, #1D67D6 38%, #1553B8 70%, #0E4197 100%);
+    }
+    .dark .hero-gradient-panel {
+      background:
+        radial-gradient(ellipse 85% 75% at 8% 6%, rgba(89, 166, 245, 0.72) 0%, rgba(89, 166, 245, 0) 58%),
+        linear-gradient(135deg, #1E63CA 0%, #1752B2 42%, #0F3E8E 75%, #0A2E70 100%);
+    }
+
+    /* Subtle translucent curved geometric shape echoing the LinkedIn banner */
+    .banner-shape-1 {
+      position: absolute;
+      top: -18%;
+      right: -12%;
+      width: 68%;
+      height: 118%;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+    .banner-shape-2 {
+      position: absolute;
+      bottom: -36%;
+      left: -14%;
+      width: 58%;
+      height: 82%;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      pointer-events: none;
+    }
+
+    /* Brand monogram badge gradient */
+    .mtw-badge {
+      background: linear-gradient(135deg, #59A6F5 0%, #1A64D4 55%, #0E4197 100%);
+    }
+
+    /* Portrait frame inside studio panel */
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Card filtering & smooth expandable drawers */
+    .research-card {
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .research-card:hover {
+      box-shadow: 0 10px 28px -12px rgba(14, 65, 151, 0.14);
+    }
+    .dark .research-card:hover {
+      box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+    }
+    .research-card.is-hidden {
+      display: none;
+    }
+
+    .details-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .details-panel.open {
+      grid-template-rows: 1fr;
+    }
+    .details-inner {
+      overflow: hidden;
+    }
+
+    /* Active nav scrollspy underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: #1A64D4;
+      transition: width 0.2s ease;
+    }
+    .dark .nav-link::after {
+      background-color: #6BAEF7;
+    }
+    .nav-link.active {
+      color: #1A64D4;
+    }
+    .dark .nav-link.active {
+      color: #6BAEF7;
+    }
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      header, #toast, .filter-btn, .details-toggle { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .details-panel { grid-template-rows: 1fr !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink dark:bg-canvas-dark dark:text-ink-dark font-sans selection:bg-royal/15 selection:text-cobalt dark:selection:bg-skyaccent/25 dark:selection:text-chip-text-dark">
+
+  <!-- 1. Sticky Minimal Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-edge/85 dark:border-edge-dark/85 bg-canvas/90 dark:bg-canvas-dark/90 backdrop-blur-md">
+    <div class="max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded-lg pr-1">
+        <span class="mtw-badge inline-flex items-center justify-center w-8 h-8 rounded-lg font-display font-bold text-[11px] tracking-tight text-white shadow-sm">
+          MTW
+        </span>
+        <span class="font-display font-semibold text-[15px] tracking-tight text-ink dark:text-ink-dark group-hover:text-royal dark:group-hover:text-royal-dark transition-colors">
+          Tafadzwa Muzorava
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-[13.5px] font-medium text-muted dark:text-muted-dark">
+        <a href="#research" class="nav-link hover:text-ink dark:hover:text-ink-dark transition-colors">Research</a>
+        <a href="#career" class="nav-link hover:text-ink dark:hover:text-ink-dark transition-colors">Career</a>
+        <a href="#interests" class="nav-link hover:text-ink dark:hover:text-ink-dark transition-colors">Interests</a>
+        <a href="#contact" class="nav-link hover:text-ink dark:hover:text-ink-dark transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-lg border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark hover:border-royal dark:hover:border-royal-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-royal">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41-1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 rounded-lg border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark text-ink dark:text-ink-dark hover:border-royal dark:hover:border-royal-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-royal">
+          <svg id="icon-menu" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="7" y2="7"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="17" y2="17"></line>
+          </svg>
+          <svg id="icon-close" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark">
+      <nav aria-label="Mobile" class="max-w-[1080px] mx-auto px-4 py-3 flex flex-col gap-1 text-sm font-medium text-muted dark:text-muted-dark">
+        <a href="#research" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-canvas dark:hover:bg-secondary-dark hover:text-ink dark:hover:text-ink-dark">Research</a>
+        <a href="#career" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-canvas dark:hover:bg-secondary-dark hover:text-ink dark:hover:text-ink-dark">Career</a>
+        <a href="#interests" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-canvas dark:hover:bg-secondary-dark hover:text-ink dark:hover:text-ink-dark">Interests</a>
+        <a href="#contact" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-canvas dark:hover:bg-secondary-dark hover:text-ink dark:hover:text-ink-dark">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- 2. Split Banner Hero Section (echoing LinkedIn banner composition) -->
+    <section class="pt-7 sm:pt-10 pb-12">
+      <div class="rounded-[20px] overflow-hidden border border-edge dark:border-edge-dark shadow-lg shadow-cobalt/10 dark:shadow-black/40 grid grid-cols-1 md:grid-cols-12">
+        <!-- Left Panel (~62% / 7 cols on md, ~8 cols on lg? Using custom grid on md via inline or 7/5 -> exact 62/38 on md+) -->
+        <div class="hero-gradient-panel relative overflow-hidden md:col-span-7 lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between text-white">
+          <div class="banner-shape-1" aria-hidden="true"></div>
+          <div class="banner-shape-2" aria-hidden="true"></div>
+
+          <div class="relative z-10 space-y-5">
+            <!-- Kicker Pill -->
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm font-mono text-[10.5px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-white">
+              Determined &middot; Creative &middot; Resilient
+            </span>
+
+            <div class="space-y-3">
+              <h1 class="font-display text-4xl sm:text-[46px] lg:text-[52px] font-bold leading-[1.06] tracking-tight text-white">
+                Hello, I’m Tafadzwa
+              </h1>
+              <p class="font-display text-[15px] sm:text-[16.5px] font-medium leading-snug text-white/95 max-w-[54ch]">
+                Tafadzwa Webster Muzorava — First Class Honours Actuarial Science Graduate &middot; Quantitative &amp; Explainable AI Researcher &middot; Data Analyst
+              </p>
+            </div>
+
+            <p class="text-[14.5px] leading-[1.68] text-white/85 max-w-[56ch]">
+              Working across statistical modeling, explainable AI (SHAP), credit risk, stochastic volatility calibration, and digital infrastructure research in Zimbabwe.
+            </p>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="relative z-10 flex flex-wrap items-center gap-3 pt-7">
+            <a href="#research" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-cobalt hover:bg-[#F0F5FF] text-sm font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              Explore Research
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a href="https://github.com/MTW7503" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-sm text-white text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              GitHub Profile
+            </a>
+
+            <a href="https://lnkd.in/dkJQAUzR" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-sm text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Panel (~38% / 5 cols): Exact studio cool light gray backdrop (#EAECEF) -->
+        <div class="bg-studio dark:bg-studio-dark md:col-span-5 lg:col-span-5 relative min-h-[290px] sm:min-h-[340px] md:min-h-full flex items-center justify-center overflow-hidden">
+          <img
+            id="profile-photo"
+            src="profile.jpg"
+            alt="Portrait of Tafadzwa Webster Muzorava"
+            class="portrait-img"
+            onerror="this.classList.add('hidden'); document.getElementById('profile-fallback').classList.remove('hidden');"
+          />
+
+          <!-- Refined Automatic Fallback (shown only when profile.jpg is missing) -->
+          <div id="profile-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center select-none">
+            <div class="p-1 rounded-full mtw-badge shadow-lg shadow-royal/20">
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-surface dark:bg-surface-dark flex items-center justify-center">
+                <span class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-cobalt dark:text-royal-dark">TWM</span>
+              </div>
+            </div>
+            <p class="mt-4 font-display font-semibold text-sm text-ink dark:text-ink-dark">Tafadzwa Webster Muzorava</p>
+            <p class="mt-1 font-mono text-[11px] text-muted dark:text-muted-dark">Drop profile.jpg in repo root</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean 4-item Metrics / Highlights Strip -->
+      <div class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-4 sm:p-5">
+          <p class="font-display font-bold text-lg sm:text-xl text-royal dark:text-royal-dark">First Class</p>
+          <p class="mt-1 text-[12.5px] leading-snug text-muted dark:text-muted-dark">BSc Hons Actuarial Science, UZ</p>
+        </div>
+        <div class="rounded-xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-4 sm:p-5">
+          <p class="font-display font-bold text-lg sm:text-xl text-royal dark:text-royal-dark">3,000 Schools</p>
+          <p class="mt-1 text-[12.5px] leading-snug text-muted dark:text-muted-dark">USF Connectivity Initiative Analytics</p>
+        </div>
+        <div class="rounded-xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-4 sm:p-5">
+          <p class="font-display font-bold text-lg sm:text-xl text-royal dark:text-royal-dark">POTRAZ</p>
+          <p class="mt-1 text-[12.5px] leading-snug text-muted dark:text-muted-dark">ICT Journal Reviewer &amp; Former R&amp;D Intern</p>
+        </div>
+        <div class="rounded-xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-4 sm:p-5">
+          <p class="font-display font-bold text-lg sm:text-xl text-royal dark:text-royal-dark">IFoA</p>
+          <p class="mt-1 text-[12.5px] leading-snug text-muted dark:text-muted-dark">Papers CS1, CS1B &amp; CB2</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Research & Technical Projects Section -->
+    <section id="research" class="py-14 border-t border-edge dark:border-edge-dark scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-royal dark:text-royal-dark mb-1.5">01 / Selected Work</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink dark:text-ink-dark">Research &amp; Technical Projects</h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div role="tablist" aria-label="Filter research and projects" class="flex flex-wrap gap-2">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors bg-royal text-white shadow-sm">
+            All
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="actuarial" class="filter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark text-muted dark:text-muted-dark hover:border-royal hover:text-royal dark:hover:border-royal-dark dark:hover:text-royal-dark">
+            Actuarial &amp; Risk
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="policy" class="filter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark text-muted dark:text-muted-dark hover:border-royal hover:text-royal dark:hover:border-royal-dark dark:hover:text-royal-dark">
+            AI &amp; Policy
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="systems" class="filter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark text-muted dark:text-muted-dark hover:border-royal hover:text-royal dark:hover:border-royal-dark dark:hover:text-royal-dark">
+            Systems &amp; Web
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4">
+        <!-- 1. Credit Risk Dissertation -->
+        <article data-category="actuarial" class="research-card rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 hover:border-royal/50 dark:hover:border-royal-dark/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Actuarial &amp; Risk</span>
+            <span class="font-mono text-[11px] text-muted dark:text-muted-dark">Apr 2026</span>
+          </div>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold leading-snug text-ink dark:text-ink-dark">
+            Explainable Machine Learning for Credit Risk Assessment in Retail Banking
+          </h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted dark:text-muted-dark">
+            Undergraduate dissertation evaluating SHAP (explainable AI) and machine learning classification models aligned with Basel III, IFRS 9, and the Actuarial Control Cycle.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">SHAP</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Python</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Credit Risk</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Basel III / IFRS 9</span>
+            </div>
+            <button type="button" class="details-toggle inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded" aria-expanded="false">
+              <span>Details</span>
+              <svg class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+          <div class="details-panel">
+            <div class="details-inner">
+              <div class="mt-4 pt-4 border-t border-edge dark:border-edge-dark text-[13.5px] leading-relaxed text-muted dark:text-muted-dark">
+                Combines predictive modeling with global and local SHAP interpretability so risk decisions remain transparent, auditable, and aligned with Basel III, IFRS 9 provisioning, and the Actuarial Control Cycle.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Heston Option Pricing -->
+        <article data-category="actuarial" class="research-card rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 hover:border-royal/50 dark:hover:border-royal-dark/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Actuarial &amp; Risk</span>
+            <span class="font-mono text-[11px] text-muted dark:text-muted-dark">Apr 2026</span>
+          </div>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold leading-snug text-ink dark:text-ink-dark">
+            Heston Stochastic Volatility Option Pricing Calibration
+          </h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted dark:text-muted-dark">
+            Collaborative quantitative finance calibration implementing Lewis (2001) semi-analytical pricing, Differential Evolution, and Nelder-Mead optimization in Python.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Python</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Stochastic Calculus</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Optimization</span>
+            </div>
+            <button type="button" class="details-toggle inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded" aria-expanded="false">
+              <span>Details</span>
+              <svg class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+          <div class="details-panel">
+            <div class="details-inner">
+              <div class="mt-4 pt-4 border-t border-edge dark:border-edge-dark text-[13.5px] leading-relaxed text-muted dark:text-muted-dark flex flex-wrap items-center justify-between gap-3">
+                <span>Pairs global parameter exploration via Differential Evolution with local refinement using Nelder-Mead under the Heston stochastic volatility model.</span>
+                <a href="https://github.com/MTW7503/Option-Pricing" target="_blank" rel="noopener noreferrer" class="font-mono text-[12px] font-medium text-royal dark:text-royal-dark hover:underline">
+                  View on GitHub &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Digital Engagement & Device Use Score -->
+        <article data-category="policy" class="research-card rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 hover:border-royal/50 dark:hover:border-royal-dark/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">AI &amp; Policy</span>
+            <span class="font-mono text-[11px] text-muted dark:text-muted-dark">Sep 2026</span>
+          </div>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold leading-snug text-ink dark:text-ink-dark">
+            Digital Engagement &amp; Enabling Technologies Study (Device Use Score)
+          </h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted dark:text-muted-dark">
+            Data analysis across 1,056 respondents introducing a composite Device Use Score (DUS) analytical framework in Python.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Python</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Survey Analytics</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">KoboToolbox</span>
+            </div>
+            <button type="button" class="details-toggle inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded" aria-expanded="false">
+              <span>Details</span>
+              <svg class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+          <div class="details-panel">
+            <div class="details-inner">
+              <div class="mt-4 pt-4 border-t border-edge dark:border-edge-dark text-[13.5px] leading-relaxed text-muted dark:text-muted-dark">
+                Built a structured Python scoring pipeline summarizing multi-item responses from 1,056 participants into interpretable Device Use Score (DUS) metrics for digital inclusion insights.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Zimbabwe National AI Strategy -->
+        <article data-category="policy" class="research-card rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 hover:border-royal/50 dark:hover:border-royal-dark/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">AI &amp; Policy</span>
+            <span class="font-mono text-[11px] text-muted dark:text-muted-dark">2025</span>
+          </div>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold leading-snug text-ink dark:text-ink-dark">
+            Zimbabwe National AI Strategy (2026–2030) &amp; AI Adoption Study
+          </h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted dark:text-muted-dark">
+            Statistical modeling and policy research contribution for national AI adoption analysis during R&amp;D tenure at POTRAZ.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Policy</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Statistical Modeling</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">R / Python</span>
+            </div>
+            <button type="button" class="details-toggle inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded" aria-expanded="false">
+              <span>Details</span>
+              <svg class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+          <div class="details-panel">
+            <div class="details-inner">
+              <div class="mt-4 pt-4 border-t border-edge dark:border-edge-dark text-[13.5px] leading-relaxed text-muted dark:text-muted-dark">
+                Contributed quantitative analysis for the Artificial Intelligence Adoption in Zimbabwe study and supported policy research inputs for the 2026–2030 national strategy framework.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Blockchain & 5G White Papers -->
+        <article data-category="policy" class="research-card rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 hover:border-royal/50 dark:hover:border-royal-dark/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">AI &amp; Policy</span>
+            <span class="font-mono text-[11px] text-muted dark:text-muted-dark">2025</span>
+          </div>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold leading-snug text-ink dark:text-ink-dark">
+            Blockchain &amp; 5G Networks White Papers + Cyber &amp; Data Protection Impact Study
+          </h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted dark:text-muted-dark">
+            Co-authored regulatory white papers on Blockchain technology and Fifth Generation (5G) networks, plus empirical analysis on cyber and data protection engagement.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">5G</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Blockchain</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Regulation</span>
+            </div>
+            <button type="button" class="details-toggle inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded" aria-expanded="false">
+              <span>Details</span>
+              <svg class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+          <div class="details-panel">
+            <div class="details-inner">
+              <div class="mt-4 pt-4 border-t border-edge dark:border-edge-dark text-[13.5px] leading-relaxed text-muted dark:text-muted-dark">
+                Assessed regulatory readiness, deployment considerations, and cyber/data protection engagement indicators across emerging ICT technologies.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Minimal Blockchain Implementation -->
+        <article data-category="systems" class="research-card rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 hover:border-royal/50 dark:hover:border-royal-dark/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Systems &amp; Web</span>
+            <span class="font-mono text-[11px] text-muted dark:text-muted-dark">Dec 2026</span>
+          </div>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold leading-snug text-ink dark:text-ink-dark">
+            Minimal Blockchain Implementation from Scratch
+          </h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted dark:text-muted-dark">
+            Standard-library Python blockchain prototype featuring SHA-256 block linking, header-only Proof-of-Work mining, domain-separated Merkle root verification, and tamper detection tests.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Python</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">SHA-256</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Merkle Trees</span>
+            </div>
+            <button type="button" class="details-toggle inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded" aria-expanded="false">
+              <span>Details</span>
+              <svg class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+          <div class="details-panel">
+            <div class="details-inner">
+              <div class="mt-4 pt-4 border-t border-edge dark:border-edge-dark text-[13.5px] leading-relaxed text-muted dark:text-muted-dark">
+                Zero-dependency educational prototype validating cryptographic linking, difficulty targets, Merkle tree integrity, and automated tamper-resistance tests.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. RealMarket -->
+        <article data-category="systems" class="research-card rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 hover:border-royal/50 dark:hover:border-royal-dark/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Systems &amp; Web</span>
+            <span class="font-mono text-[11px] text-muted dark:text-muted-dark">Apr–May 2026</span>
+          </div>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold leading-snug text-ink dark:text-ink-dark">
+            RealMarket — University Student Marketplace
+          </h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted dark:text-muted-dark">
+            Built and deployed <span class="font-mono text-[13px] text-ink dark:text-ink-dark">realmarket.com</span> / <span class="font-mono text-[13px] text-ink dark:text-ink-dark">realmarket.co.zw</span>, a B2C &amp; P2P campus marketplace built with Django, JavaScript, and PostgreSQL (Supabase), hosted on Render and Webdev (Pvt) Ltd.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Django</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">PostgreSQL</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">JavaScript</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Render</span>
+            </div>
+            <button type="button" class="details-toggle inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded" aria-expanded="false">
+              <span>Details</span>
+              <svg class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+          <div class="details-panel">
+            <div class="details-inner">
+              <div class="mt-4 pt-4 border-t border-edge dark:border-edge-dark text-[13.5px] leading-relaxed text-muted dark:text-muted-dark">
+                Engineered end-to-end backend, database schema, and responsive storefront tailored for university and college student commerce.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. USF School Connectivity -->
+        <article data-category="policy" class="research-card rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 hover:border-royal/50 dark:hover:border-royal-dark/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">AI &amp; Policy</span>
+            <span class="font-mono text-[11px] text-muted dark:text-muted-dark">Mar 2026 – Present</span>
+          </div>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold leading-snug text-ink dark:text-ink-dark">
+            Universal Services Fund (USF) School Connectivity Analytics
+          </h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted dark:text-muted-dark">
+            Volunteer data analyst supporting national infrastructure rollout delivering internet connectivity to 3,000 primary and secondary schools (145 schools connected since March 2026).
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Data Analytics</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Power BI</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-edge dark:border-edge-dark text-muted dark:text-muted-dark">Public Infrastructure</span>
+            </div>
+            <button type="button" class="details-toggle inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded" aria-expanded="false">
+              <span>Details</span>
+              <svg class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+          <div class="details-panel">
+            <div class="details-inner">
+              <div class="mt-4 pt-4 border-t border-edge dark:border-edge-dark text-[13.5px] leading-relaxed text-muted dark:text-muted-dark">
+                Tracks rollout milestones, connectivity coverage, and progress reporting for Zimbabwe's national school connectivity initiative.
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Academic Career & Timeline Section -->
+    <section id="career" class="py-14 border-t border-edge dark:border-edge-dark scroll-mt-20">
+      <div class="mb-9">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-royal dark:text-royal-dark mb-1.5">02 / Chronology</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink dark:text-ink-dark">Academic Career &amp; Timeline</h2>
+      </div>
+
+      <!-- Vertical Royal-Blue Timeline Spine -->
+      <div class="relative border-l-2 border-royal/40 dark:border-royal-dark/40 ml-2.5 sm:ml-4 pl-6 sm:pl-9 space-y-9">
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[45px] top-1 w-3.5 h-3.5 rounded-full bg-royal dark:bg-royal-dark ring-4 ring-skyaccent/25 dark:ring-skyaccent/20"></span>
+          <p class="font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark mb-1">2026 – Present</p>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold text-ink dark:text-ink-dark">Graduate Admissions &amp; Research Focus</h3>
+          <p class="mt-1.5 text-[14px] leading-relaxed text-muted dark:text-muted-dark max-w-[68ch]">
+            Applying for MPhil in Machine Learning and Machine Intelligence (MLMI), University of Cambridge (alongside Gates Cambridge &amp; Mastercard Foundation Scholarships); active Independent Reviewer, POTRAZ ICT Research Journal; Volunteer Data Analyst, Universal Services Fund (USF).
+          </p>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[45px] top-1 w-3.5 h-3.5 rounded-full bg-royal dark:bg-royal-dark ring-4 ring-skyaccent/25 dark:ring-skyaccent/20"></span>
+          <p class="font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark mb-1">Jul 2026</p>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold text-ink dark:text-ink-dark">BSc Honours in Actuarial Science (First Class)</h3>
+          <p class="mt-1.5 text-[14px] leading-relaxed text-muted dark:text-muted-dark max-w-[68ch]">
+            University of Zimbabwe (Aug 2022 – Jun 2026; graduated July 2, 2026). Distinction in Financial Mathematics. Core coursework: Calculus, Probability Theory, Financial Engineering, Stochastic Calculus.
+          </p>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[45px] top-1 w-3.5 h-3.5 rounded-full bg-royal dark:bg-royal-dark ring-4 ring-skyaccent/25 dark:ring-skyaccent/20"></span>
+          <p class="font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark mb-1">Dec 2025 – Apr 2026</p>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold text-ink dark:text-ink-dark">Professional Examinations &amp; Graduate Offer</h3>
+          <p class="mt-1.5 text-[14px] leading-relaxed text-muted dark:text-muted-dark max-w-[68ch]">
+            Sat Institute and Faculty of Actuaries (IFoA) papers CS1, CS1B, and CB2; received admission offer for MSc in Actuarial Science and Management, Heriot-Watt University (Dec 2025).
+          </p>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[45px] top-1 w-3.5 h-3.5 rounded-full bg-royal dark:bg-royal-dark ring-4 ring-skyaccent/25 dark:ring-skyaccent/20"></span>
+          <p class="font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark mb-1">2024 – Aug 2025</p>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold text-ink dark:text-ink-dark">R&amp;D Data Analyst Intern — POTRAZ</h3>
+          <p class="mt-1.5 text-[14px] leading-relaxed text-muted dark:text-muted-dark max-w-[68ch]">
+            1-year internship in Research &amp; Development; co-authored Blockchain &amp; 5G white papers, analyzed AI adoption &amp; Cyber/Data Protection surveys, contributed to Zimbabwe National AI Strategy (2026–2030).
+          </p>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[45px] top-1 w-3.5 h-3.5 rounded-full bg-royal dark:bg-royal-dark ring-4 ring-skyaccent/25 dark:ring-skyaccent/20"></span>
+          <p class="font-mono text-[11.5px] font-medium text-royal dark:text-royal-dark mb-1">Jul 2025</p>
+          <h3 class="font-display text-lg sm:text-[19px] font-semibold text-ink dark:text-ink-dark">Certifications &amp; Programs</h3>
+          <p class="mt-1.5 text-[14px] leading-relaxed text-muted dark:text-muted-dark max-w-[68ch]">
+            Coursera: Machine Learning Specialisation, MS Excel, R for Data Science; ALX Foundations (10/12 weeks). Active competitor on WorldQuant BRAIN, Kaggle, Zindi, and Devpost.
+          </p>
+        </div>
+      </div>
+
+      <!-- Technical Stack Strip -->
+      <div class="mt-12 rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 sm:p-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <h3 class="font-mono text-[11px] uppercase tracking-wider text-royal dark:text-royal-dark mb-3">Languages &amp; Stats</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Python</span>
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">R</span>
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">SQL</span>
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">JavaScript</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-[11px] uppercase tracking-wider text-royal dark:text-royal-dark mb-3">ML &amp; Analytics</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">SHAP</span>
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Power BI</span>
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Tableau</span>
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">KoboToolbox</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-[11px] uppercase tracking-wider text-royal dark:text-royal-dark mb-3">Web &amp; Data Tools</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Django</span>
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">HTML/CSS/Bootstrap</span>
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">MySQL / PostgreSQL</span>
+            <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">LaTeX / R Markdown</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Research Interests & Interactive Notes Section -->
+    <section id="interests" class="py-14 border-t border-edge dark:border-edge-dark scroll-mt-20">
+      <div class="mb-8">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-royal dark:text-royal-dark mb-1.5">03 / Inquiry</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink dark:text-ink-dark">Research Interests &amp; Perspectives</h2>
+      </div>
+
+      <div class="rounded-2xl border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-2" role="tablist" aria-label="Research interest pillars">
+          <button type="button" role="tab" aria-selected="true" data-interest="xai" class="interest-tab text-left px-4 py-3 rounded-xl text-[13.5px] font-medium transition-colors bg-royal text-white shadow-sm">
+            Explainable AI in High-Stakes Finance
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-interest="quant" class="interest-tab text-left px-4 py-3 rounded-xl text-[13.5px] font-medium transition-colors border border-edge dark:border-edge-dark bg-canvas dark:bg-secondary-dark text-ink dark:text-ink-dark hover:border-royal dark:hover:border-royal-dark">
+            Quantitative Finance &amp; Stochastic Volatility
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-interest="policy" class="interest-tab text-left px-4 py-3 rounded-xl text-[13.5px] font-medium transition-colors border border-edge dark:border-edge-dark bg-canvas dark:bg-secondary-dark text-ink dark:text-ink-dark hover:border-royal dark:hover:border-royal-dark">
+            Telecommunications, AI Policy &amp; Digital Inclusion
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-interest="eng" class="interest-tab text-left px-4 py-3 rounded-xl text-[13.5px] font-medium transition-colors border border-edge dark:border-edge-dark bg-canvas dark:bg-secondary-dark text-ink dark:text-ink-dark hover:border-royal dark:hover:border-royal-dark">
+            Full-Stack Analytics Engineering
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-interest="beyond" class="interest-tab text-left px-4 py-3 rounded-xl text-[13.5px] font-medium transition-colors border border-edge dark:border-edge-dark bg-canvas dark:bg-secondary-dark text-ink dark:text-ink-dark hover:border-royal dark:hover:border-royal-dark">
+            Beyond Research
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 rounded-xl border border-edge dark:border-edge-dark bg-canvas dark:bg-secondary-dark p-6 sm:p-7 min-h-[210px] flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-royal dark:text-royal-dark mb-2">Research Note</p>
+            <h3 id="interest-title" class="font-display text-xl font-semibold text-ink dark:text-ink-dark">
+              Explainable AI in High-Stakes Finance
+            </h3>
+            <p id="interest-body" class="mt-3 text-[14.5px] leading-[1.7] text-muted dark:text-muted-dark">
+              Focusing on SHAP explanations, model calibration, and Basel III / IFRS 9 governance so machine learning credit scoring remains auditable, defensible, and aligned with the Actuarial Control Cycle.
+            </p>
+          </div>
+          <div id="interest-tags" class="mt-5 flex flex-wrap gap-1.5">
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">SHAP</span>
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Calibration</span>
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">Basel III / IFRS 9</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact Section -->
+    <section id="contact" class="py-14 border-t border-edge dark:border-edge-dark scroll-mt-20">
+      <div class="rounded-2xl overflow-hidden border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark shadow-sm">
+        <div class="h-1.5 w-full mtw-badge"></div>
+        <div class="p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-royal dark:text-royal-dark">04 / Connect</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink dark:text-ink-dark">Get in Touch</h2>
+            <p class="text-[14.5px] text-muted dark:text-muted-dark max-w-[48ch]">
+              Harare, Zimbabwe &middot; Open to research collaborations, quantitative analytics, and graduate study opportunities.
+            </p>
+            <p class="font-mono text-[12px] text-royal dark:text-royal-dark pt-1">
+              Target domain: <span class="font-medium">MTW7503.github.io</span>
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+            <button type="button" data-copy-email class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-royal hover:bg-cobalt text-white text-sm font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-royal">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              Copy Email
+            </button>
+
+            <a href="mailto:tafadzwamuzorava75@gmail.com" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-edge dark:border-edge-dark bg-canvas dark:bg-secondary-dark hover:border-royal dark:hover:border-royal-dark text-ink dark:text-ink-dark text-sm font-medium transition-colors">
+              tafadzwamuzorava75@gmail.com
+            </a>
+
+            <div class="flex items-center gap-2">
+              <a href="https://github.com/MTW7503" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-edge dark:border-edge-dark bg-canvas dark:bg-secondary-dark hover:border-royal dark:hover:border-royal-dark text-ink dark:text-ink-dark text-sm font-medium transition-colors">
+                GitHub
+              </a>
+              <a href="https://lnkd.in/dkJQAUzR" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-edge dark:border-edge-dark bg-canvas dark:bg-secondary-dark hover:border-royal dark:hover:border-royal-dark text-ink dark:text-ink-dark text-sm font-medium transition-colors">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-edge dark:border-edge-dark mt-4">
+    <div class="max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-8 py-7 text-center sm:text-left font-mono text-[12px] text-muted dark:text-muted-dark">
+      &copy; 2026 Tafadzwa Webster Muzorava &middot; Built for GitHub Pages (MTW7503.github.io)
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 px-4 py-2.5 rounded-xl bg-cobalt text-white font-mono text-[12px] shadow-lg">
+    Email copied
+  </div>
+
+  <script>
+    (function () {
+      // Theme toggle with localStorage persistence
+      const html = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+
+      function syncThemeIcons() {
+        const isDark = html.classList.contains('dark');
+        iconSun.classList.toggle('hidden', !isDark);
+        iconMoon.classList.toggle('hidden', isDark);
+      }
+
+      syncThemeIcons();
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = html.classList.toggle('dark');
+        try {
+          localStorage.setItem('mtw-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeIcons();
+      });
+
+      // Mobile navigation menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconMenu.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileBtn.addEventListener('click', () => {
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // Research category filter pills
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const researchCards = document.querySelectorAll('.research-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'filter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors bg-royal text-white shadow-sm'
+              : 'filter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors border border-edge dark:border-edge-dark bg-surface dark:bg-surface-dark text-muted dark:text-muted-dark hover:border-royal hover:text-royal dark:hover:border-royal-dark dark:hover:text-royal-dark';
+          });
+
+          researchCards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      // Expandable details drawers
+      document.querySelectorAll('.details-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.research-card');
+          const panel = card.querySelector('.details-panel');
+          const chevron = btn.querySelector('svg');
+          const label = btn.querySelector('span');
+          const isOpen = panel.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+          chevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+          label.textContent = isOpen ? 'Hide Details' : 'Details';
+        });
+      });
+
+      // Interactive Research Interests explorer
+      const interestData = {
+        xai: {
+          title: 'Explainable AI in High-Stakes Finance',
+          body: 'Focusing on SHAP explanations, model calibration, and Basel III / IFRS 9 governance so machine learning credit scoring remains auditable, defensible, and aligned with the Actuarial Control Cycle.',
+          tags: ['SHAP', 'Calibration', 'Basel III / IFRS 9'],
+        },
+        quant: {
+          title: 'Quantitative Finance & Stochastic Volatility',
+          body: 'Model calibration and derivative pricing under stochastic volatility dynamics, pairing global evolutionary search with local numerical optimization in Python.',
+          tags: ['Heston Model', 'Lewis (2001)', 'Optimization'],
+        },
+        policy: {
+          title: 'Telecommunications, AI Policy & Digital Inclusion',
+          body: 'Connecting empirical analytics to national strategy—from school connectivity rollout and Device Use Scores to emerging technology regulation across Zimbabwe and Africa.',
+          tags: ['School Connectivity', 'Device Use Score', 'AI Strategy'],
+        },
+        eng: {
+          title: 'Full-Stack Analytics Engineering',
+          body: 'Bridging statistical models and reproducible Python pipelines with Django backends, PostgreSQL databases, and interactive web dashboards built for real-world use.',
+          tags: ['Django', 'PostgreSQL', 'Interactive Dashboards'],
+        },
+        beyond: {
+          title: 'Beyond Research',
+          body: 'Chess and actuarial history, learning Mandarin Chinese (HSK 1), building minimal cryptographic protocols from scratch, and listening to instrumental music while coding.',
+          tags: ['Chess', 'Mandarin HSK 1', 'Cryptography'],
+        },
+      };
+
+      const interestTabs = document.querySelectorAll('.interest-tab');
+      const interestTitle = document.getElementById('interest-title');
+      const interestBody = document.getElementById('interest-body');
+      const interestTags = document.getElementById('interest-tags');
+
+      interestTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const item = interestData[tab.dataset.interest];
+          if (!item) return;
+
+          interestTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'interest-tab text-left px-4 py-3 rounded-xl text-[13.5px] font-medium transition-colors bg-royal text-white shadow-sm'
+              : 'interest-tab text-left px-4 py-3 rounded-xl text-[13.5px] font-medium transition-colors border border-edge dark:border-edge-dark bg-canvas dark:bg-secondary-dark text-ink dark:text-ink-dark hover:border-royal dark:hover:border-royal-dark';
+          });
+
+          interestTitle.textContent = item.title;
+          interestBody.textContent = item.body;
+          interestTags.innerHTML = item.tags
+            .map(
+              (tag) =>
+                '<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-chip-bg text-chip-text dark:bg-chip-bg-dark dark:text-chip-text-dark">' +
+                tag +
+                '</span>'
+            )
+            .join('');
+        });
+      });
+
+      // One-click Copy Email with execCommand fallback & toast
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+
+      document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const email = 'tafadzwamuzorava75@gmail.com';
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = email;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Email copied');
+          } catch (err) {
+            showToast(email);
+          }
+        });
+      });
+
+      // Scrollspy active navigation link
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach((link) => {
+                  link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-28% 0px -62% 0px', threshold: 0 }
+        );
+        sections.forEach((section) => observer.observe(section));
+      }
+    })();
+  </script>
+</body>
+</html>
